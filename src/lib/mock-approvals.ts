@@ -1,0 +1,146 @@
+import { ApprovalWorkflow, mockApprovalWorkflows } from "@/lib/mock-data"
+
+// Extended mock data for approvals
+export const mockApprovalQueue = [
+    {
+        id: "1",
+        requestId: "1",
+        requestNumber: "BR-2024-001",
+        title: "Q1 Marketing Campaign",
+        requestor: "John Doe",
+        amount: 50000,
+        currency: "USD",
+        currentLevel: 2,
+        totalLevels: 3,
+        status: "PENDING" as const,
+        priority: "HIGH" as const,
+        submittedAt: "2024-01-15T10:00:00Z",
+        dueDate: "2024-01-25T10:00:00Z",
+        orgUnit: "Finance Department",
+        budgetType: "OPEX",
+    },
+    {
+        id: "2",
+        requestId: "2",
+        requestNumber: "BR-2024-002",
+        title: "IT Infrastructure Upgrade",
+        requestor: "Jane Smith",
+        amount: 150000,
+        currency: "USD",
+        currentLevel: 3,
+        totalLevels: 3,
+        status: "APPROVED" as const,
+        priority: "URGENT" as const,
+        submittedAt: "2024-01-20T10:00:00Z",
+        approvedAt: "2024-01-25T14:30:00Z",
+        orgUnit: "IT Department",
+        budgetType: "CAPEX",
+    },
+    {
+        id: "3",
+        requestId: "3",
+        requestNumber: "BR-2024-003",
+        title: "Employee Training Program",
+        requestor: "John Doe",
+        amount: 30000,
+        currency: "USD",
+        currentLevel: 1,
+        totalLevels: 2,
+        status: "PENDING" as const,
+        priority: "MEDIUM" as const,
+        submittedAt: "2024-02-01T10:00:00Z",
+        dueDate: "2024-02-10T10:00:00Z",
+        orgUnit: "Finance Department",
+        budgetType: "OPEX",
+    },
+]
+
+export const mockApprovalHistory = [
+    {
+        id: "1",
+        approvalId: "1",
+        level: 1,
+        approver: "Sarah Johnson",
+        action: "APPROVED" as const,
+        comments: "Budget allocation looks reasonable for Q1 campaign",
+        timestamp: "2024-01-16T14:30:00Z",
+    },
+    {
+        id: "2",
+        approvalId: "1",
+        level: 2,
+        approver: "Michael Chen",
+        action: "PENDING" as const,
+        comments: "",
+        timestamp: "",
+    },
+]
+
+export const mockApprovalMatrix = [
+    {
+        id: "1",
+        budgetType: "OPEX",
+        minAmount: 0,
+        maxAmount: 50000,
+        orgUnit: "All",
+        levels: [
+            { level: 1, role: "Department Manager", minApprovers: 1 },
+            { level: 2, role: "Finance Director", minApprovers: 1 },
+        ],
+    },
+    {
+        id: "2",
+        budgetType: "OPEX",
+        minAmount: 50001,
+        maxAmount: 100000,
+        orgUnit: "All",
+        levels: [
+            { level: 1, role: "Department Manager", minApprovers: 1 },
+            { level: 2, role: "Finance Director", minApprovers: 1 },
+            { level: 3, role: "CFO", minApprovers: 1 },
+        ],
+    },
+    {
+        id: "3",
+        budgetType: "CAPEX",
+        minAmount: 0,
+        maxAmount: 200000,
+        orgUnit: "All",
+        levels: [
+            { level: 1, role: "Department Manager", minApprovers: 1 },
+            { level: 2, role: "Finance Director", minApprovers: 1 },
+            { level: 3, role: "CFO", minApprovers: 1 },
+            { level: 4, role: "CEO", minApprovers: 1 },
+        ],
+    },
+]
+
+export const mockNotifications = [
+    {
+        id: "1",
+        type: "APPROVAL_REQUIRED" as const,
+        title: "Budget Request Awaiting Approval",
+        message: "BR-2024-001: Q1 Marketing Campaign requires your approval",
+        isRead: false,
+        createdAt: "2024-01-16T10:00:00Z",
+        requestId: "1",
+    },
+    {
+        id: "2",
+        type: "APPROVAL_REQUIRED" as const,
+        title: "Budget Request Awaiting Approval",
+        message: "BR-2024-003: Employee Training Program requires your approval",
+        isRead: false,
+        createdAt: "2024-02-01T10:00:00Z",
+        requestId: "3",
+    },
+    {
+        id: "3",
+        type: "APPROVED" as const,
+        title: "Budget Request Approved",
+        message: "BR-2024-002: IT Infrastructure Upgrade has been approved",
+        isRead: true,
+        createdAt: "2024-01-25T14:30:00Z",
+        requestId: "2",
+    },
+]
